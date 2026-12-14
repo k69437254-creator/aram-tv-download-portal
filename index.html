@@ -45,9 +45,8 @@
     .code-value{direction:ltr;text-align:left;color:#e6d2ff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;font-weight:700;letter-spacing:1px;overflow-wrap:anywhere}
     .copy{border:0;background:#ffffff12;color:#eee9fb;border-radius:9px;padding:8px 11px;cursor:pointer;font:600 13px "Tajawal",sans-serif;white-space:nowrap}
     .copy:disabled{opacity:.45;cursor:not-allowed}
-    .note{margin:22px auto 0;max-width:850px;padding:14px 17px;border:1px solid #ffffff0d;background:#ffffff05;border-radius:14px;color:#aeadbe;font-size:14px;line-height:1.7;text-align:center}
     footer{padding:23px 0 30px;text-align:center;color:#777689;font-size:14px;border-top:1px solid rgba(255,255,255,.07)}
-    @media(max-width:650px){header{height:70px}.official{font-size:12px}.brand{font-size:18px}.brand img{width:40px;height:40px}main{padding:48px 0 34px}.hero{margin-bottom:30px}.cards{grid-template-columns:1fr;gap:14px}.card{min-height:265px;padding:24px}.note{font-size:13px}}
+    @media(max-width:650px){header{height:70px}.official{font-size:12px}.brand{font-size:18px}.brand img{width:40px;height:40px}main{padding:48px 0 34px}.hero{margin-bottom:30px}.cards{grid-template-columns:1fr;gap:14px}.card{min-height:265px;padding:24px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
@@ -79,14 +78,13 @@
         <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="m8 2 4 3 4-3M8 22h8m-4-4v4"/></svg></div>
         <h2>تحميل للتلفاز</h2>
         <p>استخدم كود Downloader المخصص لأجهزة التلفاز لتنزيل التطبيق بسهولة.</p>
-        <div class="code-box" aria-label="كود Downloader">
+        <div class="code-box" aria-label="كود Downloader" hidden>
           <span class="code-label">كود Downloader</span>
-          <code class="code-value" id="downloader-code">يُضاف لاحقًا</code>
+          <code class="code-value" id="downloader-code"></code>
           <button class="copy" id="copy-code" type="button" disabled>نسخ الكود</button>
         </div>
       </article>
     </section>
-    <p class="note">روابط التحميل والأكواد ستظهر هنا بعد إضافتها إلى ملف <bdi>site-config.js</bdi>. تأكد من صحة رابط التطبيق والكود قبل مشاركة الموقع.</p>
   </main>
   <footer>© <span id="year"></span> Aram TV — جميع الحقوق محفوظة</footer>
   <script src="site-config.js"></script>
@@ -97,12 +95,13 @@
       const label=document.getElementById('android-label');
       const code=document.getElementById('downloader-code');
       const copy=document.getElementById('copy-code');
+      const codeBox=code.closest('.code-box');
       const validUrl=value=>{try{const u=new URL(value);return u.protocol==='https:'||u.protocol==='http:'}catch{return false}};
       if(typeof settings.androidUrl==='string'&&validUrl(settings.androidUrl.trim())){
         link.href=settings.androidUrl.trim();link.target='_blank';link.rel='noopener noreferrer';link.removeAttribute('aria-disabled');link.removeAttribute('tabindex');label.textContent='تحميل التطبيق للأندرويد';
       }
       const downloaderCode=typeof settings.downloaderCode==='string'?settings.downloaderCode.trim():'';
-      if(downloaderCode){code.textContent=downloaderCode;copy.disabled=false}
+      if(downloaderCode){code.textContent=downloaderCode;copy.disabled=false;codeBox.hidden=false}
       document.getElementById('year').textContent=new Date().getFullYear();
       copy.addEventListener('click',async()=>{
         if(!downloaderCode)return;
